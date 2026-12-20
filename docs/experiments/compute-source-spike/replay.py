@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import utils.transport
+import utils.session
 evidence = Path(__file__).resolve().parent
 helper = Path(sys.argv[1]).resolve()
 

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "prepack": "npm run build && npm run bundle && node dist/dependency-inventory.js --quiet",
-    "build": "tsc",
+    "build": "node init && tsc",
     "bundle": "npm run build && tsc --noEmit && esbuild src/action.ts --bundle --platform=node --target=node20 --outfile=bundled/index.js --format=cjs && esbuild src/comment-action.ts --bundle --platform=node --target=node20 --outfile=bundled/comment-action.js --format=cjs && node scripts/generate-fixture-schema.cjs && node scripts/package-provenance.cjs",
     "provenance": "node scripts/package-provenance.cjs --verify",
     "inventory:generate": "npm run build && node dist/dependency-inventory.js",
@@ -19,8 +19,8 @@
     "test:vitest": "vitest run --dir test",
     "test:watch": "vitest watch",
     "test:native": "npm run build && npm run build:setup-fixture && npm run build:helper && node --test tests/native/*.test.cjs",
-    "build:setup-fixture": "stellar contract build --locked --optimize=true --manifest-path tests/fixtures/setup-invocations/Cargo.toml",
-    "build:helper": "cargo +1.95.0 build --release --locked --manifest-path native/simulation/Cargo.toml --target-dir native/simulation/target --target x86_64-unknown-linux-gnu",
+    "build:setup-fixture": "node init && stellar contract build --locked --optimize=true --manifest-path tests/fixtures/setup-invocations/Cargo.toml",
+    "build:helper": "node init && cargo +1.95.0 build --release --locked --manifest-path native/simulation/Cargo.toml --target-dir native/simulation/target --target x86_64-unknown-linux-gnu",
     "typecheck": "tsc --noEmit",
     "docs:check": "node scripts/check-markdown-links.cjs",
     "links:check": "node scripts/check-links.js",
@@ -66,10 +66,9 @@
     "provenance-manifest.json"
   ],
   "overrides": {
-    "vite": "^7.3.8",
+    "vite": "7.3.8",
     "@stellar/stellar-sdk": {
       "axios": "1.20.0"
-    },
-    "vite": "7.3.8"
+    }
   }
 }
